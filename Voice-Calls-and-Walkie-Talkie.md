@@ -127,6 +127,21 @@ Tapping **Walkie-talkie** swaps the center view for a tactile **Hold to talk** b
 
 Start a video call using the **Video Call icon** in the conversation header (or turn your camera on during an existing voice call). Video and audio buttons are automatically disabled whenever another call is already active.
 
+<table>
+  <tr>
+    <th align="center" width="38%">Android Phone - Active Video Call (Dark Theme)</th>
+    <th align="center" width="62%">Android Tablet - Active Video Call (Light Theme)</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="images/phone/22c-call-video.png" alt="Active Encrypted Video Call on Android Phone" width="260">
+    </td>
+    <td align="center" valign="top">
+      <img src="images/tablet/22c-call-video.png" alt="Active Encrypted Video Call on Android Tablet" width="540">
+    </td>
+  </tr>
+</table>
+
 ### Key Capabilities & Technical Design
 
 | Aspect | Behavior |
