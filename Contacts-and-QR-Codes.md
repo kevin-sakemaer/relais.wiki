@@ -109,7 +109,7 @@ Tap a contact's header inside any 1:1 conversation to open their **Contact Profi
 | Section / Control | Purpose & Behavior |
 | :--- | :--- |
 | **Identity Header & Verification Badge** | Displays contact avatar, editable nickname, destination hash, and verified status shield. |
-| **Quick Action Row** | Icon buttons for **Voice Call** (LXST), **Mute / Unmute Notifications**, **Shared Media** gallery, **View Location / Telemetry** (when telemetry samples exist), and **Introduce Contact**. |
+| **Quick Action Row** | Icon buttons for **Mute / Unmute Notifications**, **Shared Media** gallery, **View Location / Telemetry** (when telemetry samples exist), and **Introduce Contact**. Voice and video calls are started directly from the conversation header. |
 | **Nickname / Alias Editor** | Customize how this contact is named locally without altering their own self-announced name. |
 | **Verify Key Fingerprint** | Displays the peer's public key fingerprint. Confirm out-of-band (or via QR scan) and toggle **Verified** to pin confidence against impersonation. |
 | **Per-Contact Privacy Overrides** | Toggle **Disappearing / Ephemeral Preferences**, **Location Sharing** status, or **Block Contact** to silently ignore messages and calls from this destination. |

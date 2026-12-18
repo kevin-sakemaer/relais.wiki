@@ -27,12 +27,16 @@ Every message in Relais is packaged as an **LXMF `1.3.2` message**, encrypted en
 | :--- | :--- |
 | **Back Arrow** (Phone / Medium Split) | Returns to the Chats list. |
 | **Peer Avatar + Name + Subtitle** | Tapping anywhere on the title/avatar opens the [Contact Profile](Contacts-and-QR-Codes#3-contact-profile--verification-inspector) (or [Group Info](Groups-and-Organization) for groups). The subtitle shows reachability status, typing indicator (*"typing…"* via field `0x5206`), or live location indicator. |
-| **Voice Call Icon (`📞`)** | Starts an encrypted LXST voice call directly with this peer. Hidden for Note to Self and un-callable entries. |
+| **Voice Call Icon (`📞`)** | Starts an encrypted LXST voice call directly with this peer. Disabled when another call is already active; hidden for Note to Self and un-callable entries. |
+| **Video Call Icon (`📹`)** | Starts an encrypted 1-to-1 video call with this peer over the Reticulum Link (automatically blocked on LoRa/BLE links and disabled when another call is active). |
 | **Location / Telemetry Pin Icon (`📍`)** | Appears when the contact has shared telemetry or live location; opens the [Telemetry Map](Location-Maps-and-Telemetry). |
 | **Overflow Menu (`⋮`)** | Quick actions: **Search in chat**, **Shared media**, **Mute notifications**, **Export / Clear**, etc. |
 
-### Message Bubbles & Delivery Indicators
+### Message Bubbles, Timeline & Delivery Indicators
 
+- **Day Dividers & Sticky Date Pill**: Messages are separated cleanly by day headers (*Today*, *Yesterday*, weekday names for the last 7 days, and full dates for older messages). While scrolling through history, a compact **sticky date pill** appears at the top (hidden for *Today*) and fades out automatically when scrolling stops.
+- **Inline Call History Entries**: Voice and video calls with this peer appear inline in the conversation timeline between messages, displaying call type, timestamp, and duration.
+- **Active-Call Banner**: When a call is active with this contact, a banner anchors at the top of the conversation so you can return directly to the call screen.
 - **Grouped Bubbles**: Consecutive messages from the same sender within a short time window automatically cluster with refined corner radii and timestamps.
 - **Reply Quote Strip**: Swiping right on any bubble (or picking **Reply** in Message Actions) attaches a quote preview above the composer. Tapping a quote inside a bubble scrolls directly to the quoted message and briefly highlights it.
 - **Delivery Status Icons** (outgoing messages):

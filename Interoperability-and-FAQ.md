@@ -8,18 +8,18 @@ Relais is built cleanly on open, standard Reticulum protocols so you are never l
 
 Relais targets **RNS `1.6.2`**, **LXMF `1.3.2`**, and **LXST `0.6.2`**:
 
-| Peer Client | Text & Attachments | Voice Notes / Media | Location / Telemetry | Voice Calls (`LXST`) | NomadNet Pages |
+| Peer Client | Text & Attachments | Voice Notes / Media | Location / Telemetry | Voice & Video Calls (`LXST`) | NomadNet Pages |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Relais (Android & Desktop)** | ✅ Full (`0x5201`–`0x5206` extensions) | ✅ Full (Opus voice notes, images, files <= 8 MB) | ✅ Pins + live telemetry + sensors | ✅ Full duplex & Walkie-Talkie | ✅ Built-in browser |
-| **Sideband** | ✅ Full LXMF delivery + Propagation | ✅ Compatible (`LXMF` audio/image/file fields) | ✅ Full `FIELD_TELEMETRY` & `FIELD_TELEMETRY_STREAM` | ✅ Compatible `lxst.telephony` Opus calls | ✅ Opens NomadNet pages |
-| **Columba / MeshChat** | ✅ Standard LXMF delivery | ✅ Standard LXMF attachments | ✅ Standard telemetry / pins | — (depends on peer LXST support) | ✅ Shared Reticulum ecosystem |
-| **NomadNet / `lxmd`** | ✅ Standard LXMF + Propagation Nodes | ✅ Standard LXMF fields | ✅ Ignorable optional extensions | — | ✅ Native Micron (`.mu`) hosting |
+| **Relais (Android & Desktop)** | ✅ Full (`0x5201`-`0x5206` extensions) | ✅ Full (Opus voice notes, images, files <= 8 MB) | ✅ Pins + live telemetry + sensors | ✅ Full duplex, Walkie-Talkie & 1:1 Video (`0x5210`-`0x5212`) | ✅ Built-in browser |
+| **Sideband** | ✅ Full LXMF delivery + Propagation | ✅ Compatible (`LXMF` audio/image/file fields) | ✅ Full `FIELD_TELEMETRY` & `FIELD_TELEMETRY_STREAM` | ✅ Compatible `lxst.telephony` Opus voice (ignores video) | ✅ Opens NomadNet pages |
+| **Columba / MeshChat** | ✅ Standard LXMF delivery | ✅ Standard LXMF attachments | ✅ Standard telemetry / pins | - (depends on peer LXST support) | ✅ Shared Reticulum ecosystem |
+| **NomadNet / `lxmd`** | ✅ Standard LXMF + Propagation Nodes | ✅ Standard LXMF fields | ✅ Ignorable optional extensions | - | ✅ Native Micron (`.mu`) hosting |
 
-### Relais Optional LXMF Extension Fields (`0x5201`–`0x5206`)
+### Relais Optional LXMF Extension Fields (`0x5201`-`0x5206`) & Video Channel (`0x5210`-`0x5212`)
 
-Relais preserves official LXMF `1.3.2` keys (`FIELD_COMMENT = 0x41`, `FIELD_CONTINUATION = 0x42`) and places Relais-specific enhancements strictly inside `0x5201`–`0x5206`, which non-Relais peers safely ignore:
+Relais preserves official LXMF `1.3.2` keys (`FIELD_COMMENT = 0x41`, `FIELD_CONTINUATION = 0x42`) and places Relais-specific enhancements strictly inside `0x5201`-`0x5206` (LXMF fields) and `0x5210`-`0x5212` (in-link Reticulum Channel video signaling), which non-Relais peers safely ignore:
 
-| Field Key | Feature |
+| Field / Channel Key | Feature |
 | :--- | :--- |
 | `0x5201` | Read receipts |
 | `0x5202` | Interactive Contact Cards (including Introduce Contact) |
@@ -27,6 +27,7 @@ Relais preserves official LXMF `1.3.2` keys (`FIELD_COMMENT = 0x41`, `FIELD_CONT
 | `0x5204` | Explicit chat Location Pin (`FIELD_LOCATION_PIN`) |
 | `0x5205` | Emoji reaction removal |
 | `0x5206` | Typing indicators (auto-suppressed over LoRa/BLE) |
+| `0x5210`-`0x5212` | In-link 1-to-1 encrypted video call signaling (negotiation, camera/quality state, keyframe/PLI requests; auto-blocked on LoRa/BLE) |
 
 ---
 

@@ -12,8 +12,8 @@
 - [Groups & Organization](Groups-and-Organization)
 - [Media, Files & Shared Gallery](Media-Files-and-Shared-Gallery)
 
-#### Voice & Location
-- [Voice Calls & Walkie-Talkie](Voice-Calls-and-Walkie-Talkie)
+#### Voice, Video & Location
+- [Voice & Video Calls (Walkie-Talkie)](Voice-Calls-and-Walkie-Talkie)
 - [Location, Maps & Telemetry](Location-Maps-and-Telemetry)
 
 #### Privacy, Settings & Mesh

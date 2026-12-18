@@ -1,6 +1,6 @@
 # Desktop Client Guide
 
-Relais ships native Desktop builds for **Linux** (`.tar.gz`, `.AppImage`), **macOS** (`.dmg`), and **Windows** (`.msi`). Because Desktop and Android share the exact same pure-Kotlin domain engine (`:relais-core`, `:reticulum-core`, `:relais-shared`) and Compose Multiplatform UI, every feature—messaging, groups, LXST voice & walkie-talkie calls, maps, NomadNet browsing, and `.relaisbackup` portability—works seamlessly across desktop and mobile.
+Relais ships native Desktop builds for **Linux** (`.tar.gz`, `.AppImage`), **macOS** (`.dmg`, experimental unsigned CI build), and **Windows** (`.msi`, experimental unsigned CI build). Because Desktop and Android share the exact same pure-Kotlin domain engine (`:relais-core`, `:reticulum-core`, `:relais-shared`) and Compose Multiplatform UI, every feature - messaging, groups, LXST voice, 1-to-1 encrypted video, walkie-talkie calls, maps, NomadNet browsing, and `.relaisbackup` portability - works seamlessly across desktop and mobile.
 
 ---
 
@@ -27,7 +27,7 @@ On wide desktop monitors (`>= 1100dp`), Relais automatically activates the **`EX
 | :--- | :--- |
 | **Vault & Key Storage** | Protected via your OS native **Keyring** (`libsecret` / Keychain / Credential Manager) + encrypted `RELVAULT1` container. |
 | **Database** | Local **JDBC SQLite** matching Android's `RelaisDatabaseSchema`, so `.relaisbackup` archives move freely between Phone, Tablet, and Desktop. |
-| **Voice Audio Pipeline** | **JavaSound** capture/playback + Concentus **Opus** (`MQ`, `HQ`, `SHQ`, `LL`) for calls and voice notes. |
+| **Voice & Video Pipeline** | **JavaSound** capture/playback + Concentus **Opus** (`MQ`, `HQ`, `SHQ`, `LL`) for voice calls and notes; **VP8** encoding/decoding via **`libvpx`** (BSD-3-Clause) and webcam capture via **`openpnp-capture-java`** (MIT) for 1-to-1 encrypted video calls. |
 | **Maps & Telemetry** | **OpenStreetMap** tile rendering for one-time location pins, live shared tracks, and sensor inspection. |
 | **Packaging Formats** | Linux `.tar.gz` & `.AppImage`, macOS universal/arch `.dmg`, Windows `.msi` installer (all published on [GitHub Releases](https://github.com/kevin-sakemaer/relais/releases)). |
 

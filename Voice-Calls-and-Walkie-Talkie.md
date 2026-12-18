@@ -1,6 +1,6 @@
-# Voice Calls & Walkie-Talkie
+# Voice, Video Calls & Walkie-Talkie
 
-Relais implements encrypted real-time voice calling over **LXST `0.6.2`** (`lxst.telephony`) using **RFC 6716 Opus** audio framing—providing low-bandwidth, peer-to-peer encrypted calls over Wi-Fi, TCP relays, or local mesh links, including a dedicated **Walkie-Talkie (Push-to-Talk)** mode.
+Relais implements encrypted real-time voice calling over **LXST `0.6.2`** (`lxst.telephony`) using **RFC 6716 Opus** audio framing, plus optional **1-to-1 encrypted video calling** over the same Reticulum Link (`0x5210`-`0x5212` channel messages) and a dedicated **Walkie-Talkie (Push-to-Talk)** mode.
 
 ---
 
@@ -123,9 +123,30 @@ Tapping **Walkie-talkie** swaps the center view for a tactile **Hold to talk** b
 
 ---
 
-## 5. Return-to-Call Banner (Multitasking on Tablet & Split View)
+## 5. 1-to-1 Encrypted Video Calls
 
-On Tablet and Desktop, an active call runs inside an **Embedded Call Pane**, so you can browse other conversations, look at maps, or check settings without hanging up. Whenever you navigate away from the call pane, a persistent green **Return-to-Call Banner** anchors across the top of the workspace:
+Start a video call using the **Video Call icon** in the conversation header (or turn your camera on during an existing voice call). Video and audio buttons are automatically disabled whenever another call is already active.
+
+### Key Capabilities & Technical Design
+
+| Aspect | Behavior |
+| :--- | :--- |
+| **End-to-End Encryption** | Video frames travel strictly over the active ephemeral **Reticulum Link** established for the LXST call (X25519 + Ed25519 session keys), never through an external media server or WebRTC relay. |
+| **Codecs & Capture** | **Android**: hardware-accelerated **H.264** (`MediaCodec` + Camera2) with portrait-locked orientation handling. **Desktop**: **VP8** (`libvpx`) with webcam capture via `openpnp-capture`. Both peers negotiate codec support cleanly over the link. |
+| **Signaling** | Uses optional in-link Reticulum Channel messages **`0x5210`-`0x5212`** (offer/answer, camera state, keyframes/PLI, and quality control) so non-video Reticulum peers (such as Sideband) safely ignore video messages while voice stays compatible. |
+| **Adaptive Quality (up to 720p)** | Dynamically adjusts resolution, framerate, and bitrate based on real link RTT and loss, scaling smoothly up to **720p** on fast Wi-Fi/LAN or broadband TCP links. |
+| **Strict Audio Priority** | A priority transmit scheduler always drains **Opus audio** packets before video frames, keeping voice clear even during momentary congestion. |
+| **Automatic LoRa / BLE Guard** | Video calling is automatically blocked and disabled over constrained **LoRa RNode** and **BLE** links so airtime is never saturated. |
+| **Self-Healing Recovery** | Built-in watchdogs automatically handle asymmetric starts (e.g., caller starts video while callee answers audio-only), recover out of temporary audio fallback, trigger hardware-to-software decoder fallback on Android, retry initial keyframes/PLI, and restart stalled capture sessions without hanging up the call. |
+| **In-Call Controls** | Uniformly spaced buttons for **Mute**, **Camera On/Off** (and Front/Rear switch on Android), **Speaker / Bluetooth**, **Walkie-talkie** (audio mode), and **End Call**. |
+
+---
+
+## 6. Persistent Notification & Return-to-Call Banner
+
+- **Android persistent call notification**: During any active call, Android displays an ongoing notification with elapsed time and quick return/hangup actions so you can always jump straight back into the call screen. It clears automatically when the call ends.
+- **In-conversation active-call banner**: Opening the conversation of the peer you are currently calling shows a persistent banner at the top to return immediately to the call view.
+- **Tablet & Desktop Return-to-Call banner**: An active call runs inside an **Embedded Call Pane**, so you can browse other conversations, look at maps, or check settings without hanging up. Whenever you navigate away from the call pane, a persistent green **Return-to-Call Banner** anchors across the top of the workspace:
 
 <table>
   <tr>

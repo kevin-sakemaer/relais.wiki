@@ -1,8 +1,8 @@
 # Welcome to the Relais User Guide
 
-**Relais** is a private, decentralized messaging, encrypted voice calling, and live location-sharing app built on the **Reticulum Network Stack** (**RNS `1.6.2`**, **LXMF `1.3.2`**, **LXST `0.6.2`**). It requires **no phone number, no email address, no user account, and no central server**. Your identity is a cryptographic Ed25519 + X25519 keypair stored strictly inside your device's encrypted vault.
+**Relais** is a private, decentralized messaging, encrypted voice and 1-to-1 video calling, and live location-sharing app built on the **Reticulum Network Stack** (**RNS `1.6.2`**, **LXMF `1.3.2`**, **LXST `0.6.2`**). It requires **no phone number, no email address, no user account, and no central server**. Your identity is a cryptographic Ed25519 + X25519 keypair stored strictly inside your device's encrypted vault.
 
-This wiki documents **every screen, button, badge, dialog, and setting** in Relais (`v0.4.0`), illustrated side-by-side with real captures from an **Android Phone** (Dark Theme, compact single-pane layout) and an **Android Tablet** (Light Theme, 3- and 4-pane adaptive split layout).
+This wiki documents **every screen, button, badge, dialog, and setting** in Relais (`v0.5.x`), illustrated side-by-side with real captures from an **Android Phone** (Dark Theme, compact single-pane layout) and an **Android Tablet** (Light Theme, 3- and 4-pane adaptive split layout).
 
 ---
 
@@ -34,16 +34,16 @@ This wiki documents **every screen, button, badge, dialog, and setting** in Rela
 | **1. First Launch** | [Getting Started & Onboarding](Getting-Started-and-Onboarding) | Creating your cryptographic identity, dice name generator, restoring a `.relaisbackup` archive, and Android permissions walkthrough |
 | **2. App Shell** | [Interface & Adaptive Navigation](Interface-and-Adaptive-Navigation) | Compact vs. Split layouts, connectivity status pill colors, logo pulse, offline Bluetooth banner, conversation search, and row indicators |
 | **3. Peers & QR** | [Contacts & QR Codes](Contacts-and-QR-Codes) | Starting chats, adding peers by hash or QR card, scanning QR codes, verifying key fingerprints, and introducing two contacts |
-| **4. Chatting** | [Messaging & Conversations](Messaging-and-Conversations) | Conversation header, LXMF attachments (photos, videos, files up to 8 MB, voice notes), swipe-to-reply, reactions, Message Info, and Note to Self |
+| **4. Chatting** | [Messaging & Conversations](Messaging-and-Conversations) | Conversation header (Voice & Video buttons), inline call history, day dividers & sticky date pill, LXMF attachments (photos, videos, files up to 8 MB, voice notes), swipe-to-reply, reactions, Message Info, and Note to Self |
 | **5. Groups & Cleanup** | [Groups & Organization](Groups-and-Organization) | Creating groups, multi-peer delivery, managing members/invites, pinning, muting, archiving, deleting, and browsing Archived Chats |
-| **6. Voice & PTT** | [Voice Calls & Walkie-Talkie](Voice-Calls-and-Walkie-Talkie) | Full-duplex calls vs. Hold-to-Talk (Walkie-Talkie), Bluetooth/Speaker routing, Opus profiles (`MQ`/`HQ`/`SHQ`/`LL`), call history, and Return-to-Call banner |
+| **6. Voice, Video & PTT** | [Voice & Video Calls](Voice-Calls-and-Walkie-Talkie) | Encrypted voice calls, 1-to-1 encrypted video calls (H.264/VP8, adaptive up to 720p, strict audio priority, LoRa/BLE guard, self-healing recovery), Walkie-Talkie (Hold-to-Talk), Opus profiles (`MQ`/`HQ`/`SHQ`/`LL`), call history, and active-call banners |
 | **7. Maps & Telemetry** | [Location, Maps & Telemetry](Location-Maps-and-Telemetry) | One-time location pins vs. timed live sharing, interactive MapLibre track replay, battery/altitude/speed, and device telemetry sensors |
 | **8. Media Vault** | [Media, Files & Shared Gallery](Media-Files-and-Shared-Gallery) | Per-conversation encrypted Shared Media gallery (`Photos & Videos`, `Audio`, `Files`), pinch-to-zoom lightbox, and export actions |
 | **9. Safety** | [Privacy, Requests & Security](Privacy-Requests-and-Security) | Default-closed privacy model, read receipts, typing indicators, unknown callers/messages, and reviewing Message Requests |
 | **10. Preferences** | [Settings, Appearance, Backup & Sharing](Settings-Appearance-Backup-and-Sharing) | Theme & accent palette, Background Reliability, encrypted `.relaisbackup` creation, and peer-to-peer APK sharing |
 | **11. Mesh & Radio** | [Network & Advanced Tools](Network-and-Advanced) | AutoInterface (LAN/Wi-Fi), TCP relays, BLE & LoRa RNode, Propagation nodes, Network Announces, Call Audio test, NomadNet browser, Technical Identity |
-| **12. Desktop** | [Desktop Client Guide](Desktop-Client-Guide) | Running Relais on Linux, macOS, and Windows: pointer/hover ergonomics, context menus, OS keyring, JavaSound, and OpenStreetMap tiles |
-| **13. Ecosystem** | [Interoperability & FAQ](Interoperability-and-FAQ) | Talking with Sideband, Columba, MeshChat & NomadNet, LXMF extension fields (`0x5201`–`0x5206`), troubleshooting, and FAQ |
+| **12. Desktop** | [Desktop Client Guide](Desktop-Client-Guide) | Running Relais on Linux, macOS, and Windows: pointer/hover ergonomics, context menus, OS keyring, JavaSound, VP8 video (`libvpx` + `openpnp-capture`), and OpenStreetMap tiles |
+| **13. Ecosystem** | [Interoperability & FAQ](Interoperability-and-FAQ) | Talking with Sideband, Columba, MeshChat & NomadNet, LXMF extension fields (`0x5201`-`0x5206`), video channel messages (`0x5210`-`0x5212`), troubleshooting, and FAQ |
 
 ---
 
