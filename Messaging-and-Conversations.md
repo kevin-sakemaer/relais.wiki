@@ -30,7 +30,7 @@ Every message in Relais is packaged as an **LXMF `1.3.2` message**, encrypted en
 | **Voice Call Icon (`📞`)** | Starts an encrypted LXST voice call directly with this peer. Disabled when another call is already active; hidden for Note to Self and un-callable entries. |
 | **Video Call Icon (`📹`)** | Starts an encrypted 1-to-1 video call with this peer over the Reticulum Link (automatically blocked on LoRa/BLE links and disabled when another call is active). |
 | **Location / Telemetry Pin Icon (`📍`)** | Appears when the contact has shared telemetry or live location; opens the [Telemetry Map](Location-Maps-and-Telemetry). |
-| **Overflow Menu (`⋮`)** | Quick actions: **Search in chat**, **Shared media**, **Mute notifications**, **Export / Clear**, etc. |
+| **Search Icon (`🔍`)** | Opens inline in-conversation search (replaces the former redundant Info button — tap the avatar/name to open Contact Profile, Group Info, or Note to Self Shared Media). Empty query lists all messages excluding call/video events (no swipe-to-reply or long-press menus); typing filters live (case- and accent-insensitive, multi-word) and tapping any result jumps straight to that message in the full thread. |
 
 ### Message Bubbles, Timeline & Delivery Indicators
 
